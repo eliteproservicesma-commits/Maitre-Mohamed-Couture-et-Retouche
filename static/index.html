@@ -8,6 +8,57 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="/styles.css">
+    <style>
+        .featured-ua-card {
+            position: relative;
+            border: 1.5px solid rgba(212, 175, 55, 0.7) !important;
+            background: linear-gradient(160deg, #1a1a22, #0d0d12) !important;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.16) !important;
+        }
+        .featured-ua-badge {
+            display: inline-block;
+            margin: 10px auto 4px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: #111;
+            background: linear-gradient(135deg, #d4af37, #f3d27a);
+        }
+        .ua-color-picker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0 12px;
+        }
+        .ua-color-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.06);
+            color: #f3f3f7;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .ua-color-btn.active {
+            border-color: #f3d27a;
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.05);
+        }
+        .ua-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
 
@@ -330,6 +381,27 @@
                 <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: هودي نايك أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
             </div>
 
+            <!-- بطاقة متميزة وتفاعلية: طقم الشتاء الرياضي المتكامل (3 في 1) -->
+            <div class="img-card featured-ua-card" data-category="sportswear" data-aos="fade-up" id="uaWinterSetCard">
+                <div class="featured-ua-badge">✦ إصدار خاص · 3 في 1</div>
+                <div class="img-wrap">
+                    <img id="uaWinterSetImg" src="/images/jp.1798572383033.jpg" alt="طقم الشتاء الرياضي المتكامل أندر آرمر" loading="lazy">
+                </div>
+                <div class="product-name">طقم الشتاء الرياضي المتكامل (3 في 1)</div>
+                <div class="ua-color-picker" role="group" aria-label="اختيار لون الطقم">
+                    <button type="button" class="ua-color-btn active" data-color="أسود" data-img="/images/jp.1798572383033.jpg" data-filter="none" onclick="selectUaColor(this)">
+                        <span class="ua-swatch" style="background:#141418;"></span> أسود
+                    </button>
+                    <button type="button" class="ua-color-btn" data-color="أزرق داكن" data-img="/images/jp.1798572383033.jpg" data-filter="hue-rotate(195deg) saturate(1.25) brightness(0.92)" onclick="selectUaColor(this)">
+                        <span class="ua-swatch" style="background:#1d4ed8;"></span> أزرق
+                    </button>
+                    <button type="button" class="ua-color-btn" data-color="رمادي" data-img="/images/jp.1798572383033.jpg" data-filter="grayscale(0.75) brightness(1.12)" onclick="selectUaColor(this)">
+                        <span class="ua-swatch" style="background:#9ca3af;"></span> رمادي
+                    </button>
+                </div>
+                <a id="uaWinterSetWaBtn" href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: طقم الشتاء الرياضي المتكامل (3 في 1) Under Armour - اللون: أسود" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
+            </div>
+
             <div class="img-card" data-category="traditional" data-aos="fade-up">
                 <div class="img-wrap"><img src="/images/dress-blue.jpeg" alt="جلابة زرقاء مغربية" loading="lazy"></div>
                 <div class="product-name">جلابة زرقاء مغربية</div>
@@ -505,43 +577,29 @@
         <p data-i18n="footer-text">© 2026 Maître Mohamed - Tanger</p>
     </footer>
 
-    <!-- ═══════════════════════════════════════════
-         ORDER MODAL
-    ════════════════════════════════════════════ -->
+    <!-- ORDER MODAL -->
     <div class="order-modal-overlay" id="orderModal" onclick="handleOverlayClick(event)">
         <div class="order-modal" id="orderModalBox">
-
             <button class="modal-close-btn" onclick="closeOrderModal()" aria-label="إغلاق">&#10005;</button>
-
             <div class="modal-header">
                 <div class="modal-ornament">✦</div>
                 <h2 class="modal-title">طلب تفصيل خاص</h2>
                 <div class="modal-subtitle">Maître Mohamed — Couture & Retouche</div>
                 <div class="modal-product-badge" id="modalProductName"></div>
             </div>
-
             <form id="orderForm" onsubmit="submitOrder(event)" novalidate>
-
                 <div class="form-row">
-                    <label class="form-label" for="clientName">
-                        <span class="label-icon">👤</span> الاسم الكامل <span class="required">*</span>
-                    </label>
+                    <label class="form-label" for="clientName"><span class="label-icon">👤</span> الاسم الكامل <span class="required">*</span></label>
                     <input type="text" id="clientName" class="form-input" placeholder="أدخل اسمك الكامل" required>
                     <div class="field-error" id="err-name">هذا الحقل مطلوب</div>
                 </div>
-
                 <div class="form-row">
-                    <label class="form-label" for="clientPhone">
-                        <span class="label-icon">📞</span> رقم الهاتف / الواتساب <span class="required">*</span>
-                    </label>
+                    <label class="form-label" for="clientPhone"><span class="label-icon">📞</span> رقم الهاتف / الواتساب <span class="required">*</span></label>
                     <input type="tel" id="clientPhone" class="form-input" placeholder="+212 6XX XXX XXX" required>
                     <div class="field-error" id="err-phone">هذا الحقل مطلوب</div>
                 </div>
-
                 <div class="form-row">
-                    <label class="form-label" for="deliveryOption">
-                        <span class="label-icon">🚚</span> نوع التوصيل <span class="required">*</span>
-                    </label>
+                    <label class="form-label" for="deliveryOption"><span class="label-icon">🚚</span> نوع التوصيل <span class="required">*</span></label>
                     <select id="deliveryOption" class="form-input form-select" required onchange="toggleAddressField()">
                         <option value="" disabled selected>— اختر نوع التوصيل —</option>
                         <option value="الاستلام من الورشة في طنجة">🏪 الاستلام من الورشة في طنجة</option>
@@ -550,27 +608,17 @@
                     </select>
                     <div class="field-error" id="err-delivery">هذا الحقل مطلوب</div>
                 </div>
-
                 <div class="form-row" id="addressRow" style="display:none">
-                    <label class="form-label" for="clientAddress">
-                        <span class="label-icon">📍</span> عنوان التوصيل الكامل <span class="required">*</span>
-                    </label>
+                    <label class="form-label" for="clientAddress"><span class="label-icon">📍</span> عنوان التوصيل الكامل <span class="required">*</span></label>
                     <input type="text" id="clientAddress" class="form-input" placeholder="الحي، الشارع، رقم المنزل، المدينة...">
                     <div class="field-error" id="err-address">أدخل العنوان الكامل للتوصيل</div>
                 </div>
-
                 <div class="form-row">
-                    <label class="form-label" for="measurements">
-                        <span class="label-icon">📐</span> المقاسات والتعديلات المطلوبة
-                    </label>
+                    <label class="form-label" for="measurements"><span class="label-icon">📐</span> المقاسات والتعديلات المطلوبة</label>
                     <textarea id="measurements" class="form-input form-textarea" rows="4" placeholder="مثال: الطول 170 سم، المحيط 90 سم، تضييق الأكمام، إضافة بطانة..."></textarea>
                 </div>
-
                 <div class="payment-section">
-                    <div class="form-label payment-heading">
-                        <span class="label-icon">💳</span> التسبيق / الدفع الإلكتروني
-                        <span class="required">*</span>
-                    </div>
+                    <div class="form-label payment-heading"><span class="label-icon">💳</span> التسبيق / الدفع الإلكتروني <span class="required">*</span></div>
                     <div class="payment-choice-grid">
                         <label class="payment-choice">
                             <input type="radio" name="paymentMethod" value="التسبيق عند التواصل" checked>
@@ -583,72 +631,15 @@
                             <span>الدفع الإلكتروني</span>
                         </label>
                     </div>
-                    <div class="payment-badges" aria-label="طرق الدفع المتاحة">
-                        <div class="payment-badge payment-visa" title="Visa">VISA</div>
-                        <div class="payment-badge payment-mastercard" title="Mastercard"><span class="mc-mark"><i></i><i></i></span><b>mastercard</b></div>
-                        <div class="payment-badge payment-paypal" title="PayPal"><span class="paypal-mark">P</span><b>PayPal</b></div>
-                        <div class="payment-badge payment-apple" title="Apple Pay"><span class="apple-mark">●</span><b>Pay</b></div>
-                        <div class="payment-badge payment-google" title="Google Pay"><span class="google-mark">G</span><b>Pay</b></div>
-                        <div class="payment-badge payment-stripe" title="Stripe">stripe</div>
-                    </div>
                     <div class="payment-note">سيتم تأكيد طريقة دفع التسبيق معكم عبر الواتساب قبل بدء التفصيل.</div>
                     <div class="field-error" id="err-payment">اختر طريقة الدفع أو التسبيق</div>
-
-                    <div class="online-payment-fields" id="onlinePaymentPanel" hidden>
-                        <div class="online-payment-heading">
-                            <div>
-                                <strong>بيانات البطاقة</strong>
-                                <span>دفع آمن ومشفّر</span>
-                            </div>
-                            <span class="secure-lock" aria-hidden="true">⌑</span>
-                        </div>
-                        <div class="card-field">
-                            <label class="form-label" for="cardNumber">
-                                <span class="label-icon">▣</span> رقم البطاقة
-                            </label>
-                            <div class="card-input-wrap">
-                                <span class="card-input-icon" aria-hidden="true">▤</span>
-                                <input type="text" id="cardNumber" class="form-input card-input" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number" maxlength="19" aria-describedby="err-cardNumber">
-                            </div>
-                            <div class="field-error" id="err-cardNumber">أدخل رقم بطاقة صحيحاً</div>
-                        </div>
-                        <div class="card-field-grid">
-                            <div class="card-field">
-                                <label class="form-label" for="cardExpiry">
-                                    <span class="label-icon">◷</span> تاريخ الانتهاء
-                                </label>
-                                <input type="text" id="cardExpiry" class="form-input card-input" placeholder="MM/YY" inputmode="numeric" autocomplete="cc-exp" maxlength="5" aria-describedby="err-cardExpiry">
-                                <div class="field-error" id="err-cardExpiry">أدخل التاريخ بصيغة MM/YY</div>
-                            </div>
-                            <div class="card-field">
-                                <label class="form-label" for="cardCvv">
-                                    <span class="label-icon">⌁</span> رمز الأمان
-                                    <button type="button" class="security-tooltip" title="رمز CVV هو آخر 3 أو 4 أرقام خلف البطاقة" aria-label="ما هو رمز الأمان؟">?</button>
-                                </label>
-                                <input type="password" id="cardCvv" class="form-input card-input" placeholder="CVV" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="err-cardCvv">
-                                <div class="field-error" id="err-cardCvv">أدخل رمز الأمان</div>
-                            </div>
-                        </div>
-                        <div class="card-safety-note"><span>✦</span> لن يتم إرسال بيانات البطاقة عبر الواتساب أو حفظها في الطلب.</div>
-                    </div>
-
                     <div class="order-summary-box" id="orderSummaryBox">
-                        <div class="summary-heading">
-                            <span>الملخص</span>
-                            <span>ORDER SUMMARY</span>
-                        </div>
-                        <div class="summary-product-row">
-                            <span class="summary-product-icon">✦</span>
-                            <strong id="summaryProductName">طلب تفصيل خاص</strong>
-                        </div>
+                        <div class="summary-heading"><span>الملخص</span><span>ORDER SUMMARY</span></div>
+                        <div class="summary-product-row"><span class="summary-product-icon">✦</span><strong id="summaryProductName">طلب تفصيل خاص</strong></div>
                         <div class="summary-details" id="summaryDetails">اختر المقاسات والتوصيل لإظهار التفاصيل</div>
-                        <div class="summary-total-row">
-                            <span>الإجمالي</span>
-                            <strong id="summaryTotal">غير محدد <small>د.م</small></strong>
-                        </div>
+                        <div class="summary-total-row"><span>الإجمالي</span><strong id="summaryTotal">غير محدد <small>د.م</small></strong></div>
                     </div>
                 </div>
-
                 <div class="amount-grid">
                     <div class="form-row">
                         <label class="form-label" for="estimatedTotal"><span class="label-icon">💰</span> السعر الإجمالي المتوقع (درهم)</label>
@@ -659,30 +650,22 @@
                         <input type="number" id="depositAmount" class="form-input" min="0" step="0.01" inputmode="decimal" placeholder="اختياري">
                     </div>
                 </div>
-
                 <div class="form-row checkbox-row">
                     <label class="checkbox-label">
                         <input type="checkbox" id="advanceAgreement" class="form-checkbox" required>
                         <span class="checkbox-custom"></span>
-                        <span class="checkbox-text">
-                            أوافق على دفع تسبيق <strong>(Avance)</strong> لبدء تفصيل البياسة، وسداد الباقي عند الاستلام
-                        </span>
+                        <span class="checkbox-text">أوافق على دفع تسبيق <strong>(Avance)</strong> لبدء تفصيل البياسة، وسداد الباقي عند الاستلام</span>
                     </label>
                     <div class="field-error" id="err-checkbox">يجب الموافقة على شرط التسبيق لإتمام الطلب</div>
                 </div>
-
                 <button type="submit" class="modal-submit-btn">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                     <span id="modalSubmitLabel">تأكيد الطلب وإرسال عبر الواتساب</span>
                 </button>
-
             </form>
         </div>
     </div>
 
-    <!-- ═══════════════════════════════════════════
-         PRIVATE POS DASHBOARD
-    ════════════════════════════════════════════ -->
+    <!-- PRIVATE POS DASHBOARD -->
     <div class="pos-modal-overlay" id="posDashboard" onclick="handlePosOverlayClick(event)" aria-hidden="true">
         <section class="pos-dashboard" role="dialog" aria-modal="true" aria-labelledby="posTitle">
             <button class="modal-close-btn pos-close-btn" type="button" onclick="closePosDashboard()" aria-label="إغلاق لوحة الحسابات">&#10005;</button>
@@ -698,23 +681,14 @@
                 <div class="pos-stat"><span>عدد الطلبات</span><strong id="posOrderCount">0</strong></div>
             </div>
             <div class="pos-toolbar">
-                <div>
-                    <h3>الطلبات الأخيرة</h3>
-                    <span id="posLastUpdated">—</span>
-                </div>
+                <div><h3>الطلبات الأخيرة</h3><span id="posLastUpdated">—</span></div>
                 <button class="pos-refresh-btn" type="button" onclick="loadPosOrders()">↻ تحديث البيانات</button>
             </div>
             <div class="pos-feedback" id="posFeedback" role="status"></div>
             <div class="pos-table-wrap">
                 <table class="pos-table">
                     <thead>
-                        <tr>
-                            <th>العميل / المنتج</th>
-                            <th>التفاصيل</th>
-                            <th>الدفع</th>
-                            <th>المبالغ</th>
-                            <th>الحالة</th>
-                        </tr>
+                        <tr><th>العميل / المنتج</th><th>التفاصيل</th><th>الدفع</th><th>المبالغ</th><th>الحالة</th></tr>
                     </thead>
                     <tbody id="posOrdersBody">
                         <tr><td colspan="5" class="pos-empty">لا توجد طلبات بعد</td></tr>
@@ -731,5 +705,26 @@
 
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="/script.js"></script>
+    <script>
+        function selectUaColor(btn) {
+            const card = document.getElementById('uaWinterSetCard');
+            const img = document.getElementById('uaWinterSetImg');
+            const waBtn = document.getElementById('uaWinterSetWaBtn');
+            if (!card || !img || !waBtn || !btn) return;
+
+            card.querySelectorAll('.ua-color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const color = btn.dataset.color || 'أسود';
+            const src = btn.dataset.img || '/images/jp.1798572383033.jpg';
+            const filter = btn.dataset.filter || 'none';
+
+            img.src = src;
+            img.style.filter = filter;
+
+            const text = `مرحبا، أريد الاستفسار عن هذا المنتج: طقم الشتاء الرياضي المتكامل (3 في 1) Under Armour - اللون: ${color}`;
+            waBtn.href = `https://wa.me/212695495679?text=${encodeURIComponent(text)}`;
+        }
+    </script>
 </body>
 </html>
